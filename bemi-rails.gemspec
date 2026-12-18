@@ -5,18 +5,20 @@ require_relative "lib/bemi/version"
 Gem::Specification.new do |spec|
   spec.name = "bemi-rails"
   spec.version = Bemi::VERSION
-  spec.authors = ["exAspArk"]
-  spec.email = ["exaspark@gmail.com"]
+  spec.authors = ["Evgeny Li"]
+  spec.email = ["evgeny@pgstack.io"]
 
-  spec.summary = "Automatic data change tracking for Ruby on Rails."
-  spec.description = "Automatic data change tracking for Ruby on Rails."
-  spec.homepage = "https://github.com/BemiHQ/bemi-rails"
+  spec.summary = "DEPRECATED: Renamed to pgstack-rails. Automatic data change tracking for Ruby on Rails."
+  spec.description = "DEPRECATED: Renamed to pgstack-rails. Automatic data change tracking for Ruby on Rails."
+  spec.homepage = "https://github.com/pgstack-io/pgstack-rails"
   spec.license = "LGPL-3.0"
   spec.required_ruby_version = ">= 2.6.0"
 
   spec.metadata["homepage_uri"] = spec.homepage
-  spec.metadata["source_code_uri"] = "https://github.com/BemiHQ/bemi-rails"
-  spec.metadata["changelog_uri"] = "https://github.com/BemiHQ/bemi-rails/blob/main/CHANGELOG.md"
+  spec.metadata["source_code_uri"] = "https://github.com/pgstack-io/pgstack-rails"
+  spec.metadata["changelog_uri"] = "https://github.com/pgstack-io/pgstack-rails/releases"
+  spec.metadata["documentation_uri"] = "https://pgstack.io/docs/audit/orms/rails"
+  spec.post_install_message = "⚠️  bemi-rails has been renamed to pgstack-rails (https://rubygems.org/gems/pgstack-rails). Please migrate to pgstack-rails — bemi-rails is deprecated and no longer maintained."
 
   # Specify which files should be added to the gem when it is released.
   # The `git ls-files -z` loads the files in the RubyGem that have been added into git.
