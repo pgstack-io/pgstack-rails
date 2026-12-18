@@ -2,7 +2,7 @@
 
 require 'active_support/concern'
 
-module Bemi::ChangeQueryHelpers
+module PgStack::ChangeQueryHelpers
   extend ActiveSupport::Concern
 
   included do

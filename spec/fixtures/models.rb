@@ -18,12 +18,12 @@ ActiveRecord::Schema.define do
   end
 end
 
-class BemiChange < ActiveRecord::Base
-  include Bemi::ChangeQueryHelpers
+class PgStackChange < ActiveRecord::Base
+  include PgStack::ChangeQueryHelpers
   self.table_name = 'changes'
 end
 
 class Todo < ActiveRecord::Base
-  include Bemi::RecordQueryHelpers
-  bemi_change_class 'BemiChange'
+  include PgStack::RecordQueryHelpers
+  pgstack_change_class 'PgStackChange'
 end

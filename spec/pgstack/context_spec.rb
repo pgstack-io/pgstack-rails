@@ -1,13 +1,13 @@
 # frozen_string_literal: true
 
-RSpec.describe Bemi do
+RSpec.describe PgStack do
   describe '.set_context' do
     it 'sets the context' do
-      Bemi.set_context('test1')
-      expect(Bemi.context).to eq('test1')
+      PgStack.set_context('test1')
+      expect(PgStack.context).to eq('test1')
 
-      Bemi.set_context('test2')
-      expect(Bemi.context).to eq('test2')
+      PgStack.set_context('test2')
+      expect(PgStack.context).to eq('test2')
     end
   end
 
@@ -16,37 +16,37 @@ RSpec.describe Bemi do
       let(:adapter) { ActiveRecord::ConnectionAdapters::PostgreSQLAdapter.new({}) }
 
       it 'appends the context to write SQL queries' do
-        Bemi.set_context({ foo: 'bar' })
+        PgStack.set_context({ foo: 'bar' })
         sql = "INSERT INTO todos (task) VALUES ('Eat')"
 
-        result = Bemi.append_context.call(sql, adapter)
+        result = PgStack.append_context.call(sql, adapter)
 
-        expect(result).to eq("INSERT INTO todos (task) VALUES ('Eat') /*Bemi {\"foo\":\"bar\"} Bemi*/")
+        expect(result).to eq("INSERT INTO todos (task) VALUES ('Eat') /*PgStack {\"foo\":\"bar\"} PgStack*/")
       end
 
       it 'does not append the context to read SQL queries' do
-        Bemi.set_context({ foo: 'bar' })
+        PgStack.set_context({ foo: 'bar' })
         sql = "SELECT * FROM todos"
 
-        result = Bemi.append_context.call(sql, adapter)
+        result = PgStack.append_context.call(sql, adapter)
 
         expect(result).to eq("SELECT * FROM todos")
       end
 
       it 'does not append the context if it is too large' do
-        Bemi.set_context({ foo: 'a' * 1_000_001 })
+        PgStack.set_context({ foo: 'a' * 1_000_001 })
         sql = "INSERT INTO todos (task) VALUES ('Eat')"
 
-        result = Bemi.append_context.call(sql, adapter)
+        result = PgStack.append_context.call(sql, adapter)
 
         expect(result).to eq("INSERT INTO todos (task) VALUES ('Eat')")
       end
 
       it 'does not append the context if it is not a hash' do
-        Bemi.set_context(['foo', 'bar'])
+        PgStack.set_context(['foo', 'bar'])
         sql = "INSERT INTO todos (task) VALUES ('Eat')"
 
-        result = Bemi.append_context.call(sql, adapter)
+        result = PgStack.append_context.call(sql, adapter)
 
         expect(result).to eq("INSERT INTO todos (task) VALUES ('Eat')")
       end
@@ -54,19 +54,19 @@ RSpec.describe Bemi do
 
     context 'without adapter with Rails < 7.1' do
       it 'appends the context to write SQL queries' do
-        Bemi.set_context({ foo: 'bar' })
+        PgStack.set_context({ foo: 'bar' })
         sql = "INSERT INTO todos (task) VALUES ('Eat')"
 
-        result = Bemi.append_context.call(sql)
+        result = PgStack.append_context.call(sql)
 
-        expect(result).to eq("INSERT INTO todos (task) VALUES ('Eat') /*Bemi {\"foo\":\"bar\"} Bemi*/")
+        expect(result).to eq("INSERT INTO todos (task) VALUES ('Eat') /*PgStack {\"foo\":\"bar\"} PgStack*/")
       end
 
       it 'does not append the context to read SQL queries' do
-        Bemi.set_context({ foo: 'bar' })
+        PgStack.set_context({ foo: 'bar' })
         sql = "SELECT * FROM todos"
 
-        result = Bemi.append_context.call(sql)
+        result = PgStack.append_context.call(sql)
 
         expect(result).to eq("SELECT * FROM todos")
       end

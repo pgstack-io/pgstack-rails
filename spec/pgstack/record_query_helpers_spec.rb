@@ -1,12 +1,12 @@
 # frozen_string_literal: true
 
-RSpec.describe Bemi::RecordQueryHelpers do
-  after { BemiChange.delete_all }
+RSpec.describe PgStack::RecordQueryHelpers do
+  after { PgStackChange.delete_all }
 
-  describe '#bemi_changes' do
+  describe '#pgstack_changes' do
     it 'returns the changes for the record' do
       todo = Todo.create!(task: 'Buy milk', completed: false)
-      change = BemiChange.create!(
+      change = PgStackChange.create!(
         table: 'todos',
         primary_key: todo.id,
         committed_at: Time.current,
@@ -16,7 +16,7 @@ RSpec.describe Bemi::RecordQueryHelpers do
         context: { user_id: 1 },
       )
 
-      expect(todo.bemi_changes).to eq([change])
+      expect(todo.pgstack_changes).to eq([change])
     end
   end
 end

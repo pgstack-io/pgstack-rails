@@ -1,6 +1,6 @@
 # frozen_string_literal: true
 
-require "bemi-rails"
+require "pgstack-rails"
 require "active_record/connection_adapters/postgresql_adapter"
 
 require_relative "fixtures/models"

@@ -1,5 +1,5 @@
 # frozen_string_literal: true
 
-class Bemi
-  VERSION = "0.4.0"
+class PgStack
+  VERSION = "0.5.0"
 end
